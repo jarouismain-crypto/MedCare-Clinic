@@ -1,87 +1,60 @@
 # MedCare Clinic
 
-Application web Django complète pour une clinique privée.
+**Prise de rendez-vous et gestion d’une clinique**
 
-## Fonctionnalités
+Un visiteur recherche un médecin par spécialité, consulte sa fiche et réserve un créneau. L’équipe de la clinique retrouve la demande dans un tableau de bord et suit son traitement jusqu’à la fin de la consultation.
 
-### Site public
-- Accueil moderne et responsive
-- Présentation des spécialités
-- Liste et recherche des médecins
-- Profil détaillé de chaque médecin
-- Prise de rendez-vous avec validation
-- Blocage des créneaux déjà réservés
-- Page de confirmation avec référence
-- Formulaire de contact
-- Mode clair / sombre
+> [!NOTE]
+> Cette démonstration utilise des données fictives. N’y saisissez aucune information médicale ou personnelle réelle.
 
-### Administration personnalisée
-- Tableau de bord avec statistiques et graphique
-- Gestion des rendez-vous et de leur statut
-- CRUD des médecins
-- CRUD des spécialités
-- Consultation et suppression des messages
-- Admin Django natif disponible
+## Deux espaces
 
-## Installation rapide sur Windows
+| Espace public | Espace du personnel |
+| --- | --- |
+| Explorer les spécialités et rechercher un médecin | Mettre à jour les fiches des médecins et les spécialités |
+| Choisir une date et une heure de consultation | Filtrer les rendez-vous et modifier leur statut |
+| Envoyer un message à la clinique | Consulter les messages et les statistiques d’activité |
 
-1. Décompressez le dossier.
-2. Double-cliquez sur `INSTALLER_WINDOWS.bat` une seule fois.
-3. Double-cliquez ensuite sur `LANCER_MEDCARE.bat`.
-4. Ouvrez `http://127.0.0.1:8000/`.
+Le formulaire refuse les dates passées, les dimanches et les créneaux déjà réservés pour le même médecin. Les demandes commencent au statut **En attente**. Le personnel peut ensuite les marquer comme confirmées, terminées ou annulées.
 
-Le navigateur peut s'ouvrir automatiquement.
+## Installation locale
 
-## Installation manuelle
+Avec Git et Python 3.12, exécutez ces commandes dans PowerShell sur une base vierge.
 
 ```powershell
-cd MedCare_Clinic
-python -m venv venv
-venv\Scripts\activate
-python -m pip install -r requirements.txt
-python manage.py migrate
-python manage.py seed_demo
-python manage.py runserver
+git clone https://github.com/jarouismain-crypto/MedCare-Clinic.git
+cd MedCare-Clinic
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py seed_demo
+.\.venv\Scripts\python.exe manage.py runserver
 ```
 
-## Comptes de démonstration
+Ouvrez [localhost:8000](http://127.0.0.1:8000/). Pour relancer le serveur, seule la dernière commande est nécessaire.
 
-- Tableau de bord personnalisé : `http://127.0.0.1:8000/dashboard/`
-- Admin Django : `http://127.0.0.1:8000/admin-django/`
-- Utilisateur : `admin`
-- Mot de passe : `admin123`
+**Alternative sous Windows** — Après le clonage, lancez une fois `INSTALLER_WINDOWS.bat`, puis `LANCER_MEDCARE.bat`. Ces scripts utilisent leur propre environnement `venv`.
 
-Changez le mot de passe avant une vraie mise en production.
+### Accès de démonstration
 
-## Structure
+| Espace | Identifiant | Mot de passe |
+| --- | --- | --- |
+| [Tableau de bord](http://127.0.0.1:8000/dashboard/) | `admin` | `admin123` |
 
-```text
-MedCare_Clinic/
-├── core/                  # Modèles, vues, formulaires et logique métier
-├── medcare/               # Configuration Django
-├── static/                # CSS et JavaScript
-├── templates/             # Pages publiques et dashboard
-├── manage.py
-├── requirements.txt
-├── INSTALLER_WINDOWS.bat
-└── LANCER_MEDCARE.bat
-```
+> [!WARNING]
+> Réservez `seed_demo` à une base de test. Chaque exécution réinitialise les mots de passe des comptes de démonstration. Les réglages du dépôt sont prévus pour le développement local.
 
-## Technologies
+## Tester une réservation
 
-- Django
-- SQLite
-- Bootstrap 5
-- Bootstrap Icons
-- Chart.js
-- HTML, CSS et JavaScript personnalisés
+1. Ouvrez [l’annuaire](http://127.0.0.1:8000/medecins/) et choisissez un médecin.
+2. Dans [Rendez-vous](http://127.0.0.1:8000/rendez-vous/), sélectionnez une date à venir hors dimanche et un créneau libre. Complétez le formulaire avec des données fictives.
+3. Essayez une deuxième réservation pour le même médecin, à la même date et à la même heure. Le formulaire doit signaler le conflit.
+4. Connectez-vous au [planning du personnel](http://127.0.0.1:8000/dashboard/rendez-vous/) et confirmez la première demande.
 
-## Mise en production
+## Architecture
 
-Pour une vraie mise en ligne :
-- définir `DEBUG = False` ;
-- utiliser une clé secrète stockée dans une variable d'environnement ;
-- configurer `ALLOWED_HOSTS` ;
-- utiliser PostgreSQL ;
-- ajouter un service d'e-mail ;
-- servir les fichiers statiques avec WhiteNoise ou un serveur web.
+- [Modèles Django](core/models.py) — spécialités, médecins, rendez-vous et messages, stockés dans SQLite.
+- [Formulaires](core/forms.py) — validation des dates et détection des conflits de réservation.
+- [Vues](core/views.py) — parcours public, accès du personnel et calcul des indicateurs.
+- [Interface](templates/) — gabarits Django, Bootstrap 5 et graphiques Chart.js.
+- [Données de démonstration](core/management/commands/seed_demo.py) — initialisation de la clinique de test.
