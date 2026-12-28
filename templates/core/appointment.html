@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Prendre rendez-vous — MedCare{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container text-center"><span class="eyebrow">Réservation en ligne</span><h1>Prendre rendez-vous</h1><p>Complétez le formulaire. Notre équipe confirmera votre demande rapidement.</p></div>
+</section>
+<section class="section-space pt-4">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-7">
+        <div class="form-card">
+          <div class="d-flex align-items-center gap-3 mb-4"><span class="step-number">1</span><div><h3 class="mb-0">Vos informations</h3><p class="text-secondary mb-0">Tous les champs sont nécessaires.</p></div></div>
+          <form method="post" novalidate>{% csrf_token %}
+            {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+            <div class="row g-3">
+              {% for field in form %}
+              <div class="{% if field.name == 'reason' %}col-12{% else %}col-md-6{% endif %}">
+                <label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+                {% for error in field.errors %}<div class="text-danger small mt-1"><i class="bi bi-exclamation-circle me-1"></i>{{ error }}</div>{% endfor %}
+              </div>
+              {% endfor %}
+            </div>
+            <div class="form-check mt-4"><input class="form-check-input" type="checkbox" id="privacy" required><label class="form-check-label" for="privacy">J'accepte que mes informations soient utilisées pour traiter ma demande.</label></div>
+            <button class="btn btn-primary btn-lg w-100 mt-4" type="submit"><i class="bi bi-calendar2-check me-2"></i>Confirmer la demande</button>
+          </form>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="appointment-aside sticky-lg-top">
+          <span class="icon-circle bg-primary-subtle text-primary"><i class="bi bi-shield-check"></i></span>
+          <h3 class="mt-3">Une réservation simple et sécurisée</h3>
+          <p class="text-secondary">Après l'envoi, votre rendez-vous sera marqué « en attente » jusqu'à sa confirmation par la clinique.</p>
+          <div class="timeline-list">
+            <div><span>1</span><p><strong>Choisissez</strong><small>Le médecin, la date et l'heure.</small></p></div>
+            <div><span>2</span><p><strong>Nous vérifions</strong><small>L'équipe valide la disponibilité.</small></p></div>
+            <div><span>3</span><p><strong>Vous êtes confirmé</strong><small>Vous recevez les détails du rendez-vous.</small></p></div>
+          </div>
+          <hr><p class="mb-1 fw-semibold">Besoin d'aide ?</p><a href="tel:+212522000000" class="text-decoration-none"><i class="bi bi-telephone me-2"></i>{{ clinic_phone }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

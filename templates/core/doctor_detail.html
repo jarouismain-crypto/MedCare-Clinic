@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}{{ doctor.full_name }} — MedCare{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+  <div class="container"><a href="{% url 'doctors' %}" class="back-link"><i class="bi bi-arrow-left"></i> Retour aux médecins</a></div>
+</section>
+<section class="section-space pt-0">
+  <div class="container">
+    <div class="profile-card">
+      <div class="row g-0">
+        <div class="col-lg-4">
+          {% if doctor.photo_url %}<img class="profile-photo" src="{{ doctor.photo_url }}" alt="{{ doctor.full_name }}">{% else %}<div class="doctor-placeholder profile-photo">{{ doctor.first_name|first }}{{ doctor.last_name|first }}</div>{% endif %}
+        </div>
+        <div class="col-lg-8">
+          <div class="profile-content">
+            <span class="specialty-pill">{{ doctor.specialty.name }}</span>
+            <h1>{{ doctor.full_name }}</h1>
+            <p class="lead text-secondary">{{ doctor.bio }}</p>
+            <div class="profile-info-grid">
+              <div><i class="bi bi-award"></i><span><small>Expérience</small><strong>{{ doctor.experience_years }} ans</strong></span></div>
+              <div><i class="bi bi-calendar-week"></i><span><small>Disponibilité</small><strong>{{ doctor.available_days }}</strong></span></div>
+              <div><i class="bi bi-cash-coin"></i><span><small>Consultation</small><strong>{{ doctor.consultation_fee|floatformat:0 }} DH</strong></span></div>
+              <div><i class="bi bi-telephone"></i><span><small>Téléphone</small><strong>{{ doctor.phone }}</strong></span></div>
+            </div>
+            <a href="{% url 'appointment' %}?doctor={{ doctor.pk }}" class="btn btn-primary btn-lg rounded-pill px-4 mt-4"><i class="bi bi-calendar2-check me-2"></i>Réserver avec ce médecin</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% if related %}
+    <div class="mt-5"><h3 class="mb-4">Autres médecins en {{ doctor.specialty.name }}</h3><div class="row g-4">{% for item in related %}<div class="col-md-4"><a class="related-doctor" href="{% url 'doctor_detail' item.pk %}">{% if item.photo_url %}<img src="{{ item.photo_url }}" alt="{{ item.full_name }}">{% endif %}<span><strong>{{ item.full_name }}</strong><small>{{ item.experience_years }} ans d'expérience</small></span><i class="bi bi-arrow-right"></i></a></div>{% endfor %}</div></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

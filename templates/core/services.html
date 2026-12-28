@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Services — MedCare{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container text-center"><span class="eyebrow">Nos services</span><h1>Une prise en charge complète</h1><p>Prévention, diagnostic, traitement et suivi dans plusieurs spécialités.</p></div></section>
+<section class="section-space pt-4"><div class="container"><div class="row g-4">{% for specialty in specialties %}<div class="col-md-6"><div class="service-wide-card"><div class="service-icon" style="--service-color:{{ specialty.color }}"><i class="bi bi-{{ specialty.icon }}"></i></div><div><h4>{{ specialty.name }}</h4><p>{{ specialty.description }}</p><a href="{% url 'doctors' %}?specialty={{ specialty.id }}" class="icon-link">Voir les médecins <i class="bi bi-arrow-right"></i></a></div><span class="doctor-count">{{ specialty.doctor_count }} médecin{{ specialty.doctor_count|pluralize }}</span></div></div>{% empty %}<div class="col-12"><div class="alert alert-info">Aucune spécialité. Lancez les données de démonstration.</div></div>{% endfor %}</div></div></section>
+<section class="container pb-5"><div class="cta-panel"><div><span class="eyebrow text-white-50">Vous hésitez ?</span><h2>Un médecin généraliste peut vous orienter.</h2><p>Prenez un premier rendez-vous pour être guidé vers le bon spécialiste.</p></div><a href="{% url 'appointment' %}" class="btn btn-light btn-lg rounded-pill px-4">Réserver</a></div></section>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Nos médecins — MedCare{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container text-center">
+    <span class="eyebrow">Notre équipe</span>
+    <h1>Rencontrez nos médecins</h1>
+    <p>Des professionnels expérimentés, disponibles pour prendre soin de vous.</p>
+  </div>
+</section>
+<section class="section-space pt-4">
+  <div class="container">
+    <form method="get" class="filter-panel mb-5">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-6">
+          <label class="form-label">Rechercher</label>
+          <div class="input-group"><span class="input-group-text bg-white"><i class="bi bi-search"></i></span><input type="search" name="q" class="form-control" value="{{ query }}" placeholder="Nom ou spécialité"></div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Spécialité</label>
+          <select name="specialty" class="form-select">
+            <option value="">Toutes les spécialités</option>
+            {% for specialty in specialties %}<option value="{{ specialty.id }}" {% if selected_specialty == specialty.id|stringformat:'s' %}selected{% endif %}>{{ specialty.name }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-md-2 d-grid"><button class="btn btn-primary"><i class="bi bi-funnel me-2"></i>Filtrer</button></div>
+      </div>
+    </form>
+    <div class="row g-4">
+      {% for doctor in doctors %}
+      <div class="col-md-6 col-lg-4">
+        <div class="doctor-card h-100 reveal">
+          <div class="doctor-photo-wrap doctor-photo-large">
+            {% if doctor.photo_url %}<img src="{{ doctor.photo_url }}" alt="{{ doctor.full_name }}">{% else %}<div class="doctor-placeholder">{{ doctor.first_name|first }}{{ doctor.last_name|first }}</div>{% endif %}
+            <span class="availability-dot"></span>
+          </div>
+          <div class="doctor-card-body">
+            <span class="specialty-pill">{{ doctor.specialty.name }}</span>
+            <h4>{{ doctor.full_name }}</h4>
+            <p class="text-secondary">{{ doctor.bio|truncatechars:110 }}</p>
+            <div class="doctor-meta"><span><i class="bi bi-award"></i>{{ doctor.experience_years }} ans</span><span><i class="bi bi-cash-coin"></i>{{ doctor.consultation_fee|floatformat:0 }} DH</span></div>
+            <div class="d-grid d-sm-flex gap-2 mt-4">
+              <a href="{% url 'doctor_detail' doctor.pk %}" class="btn btn-light flex-fill">Profil</a>
+              <a href="{% url 'appointment' %}?doctor={{ doctor.pk }}" class="btn btn-primary flex-fill">Rendez-vous</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12"><div class="empty-state"><i class="bi bi-search"></i><h4>Aucun médecin trouvé</h4><p>Essayez une autre recherche.</p><a href="{% url 'doctors' %}" class="btn btn-primary">Réinitialiser</a></div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
