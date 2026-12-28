@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.sqlite3
+.venv/
+venv/
+env/
+.env
+staticfiles/
+.DS_Store
+.django-key
+.env.*
+*.sqlite3-*
+.vscode/
